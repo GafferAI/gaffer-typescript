@@ -1,14 +1,14 @@
 name: Gaffer Agent review
 
 on:
-  pull_request_target:
+  pull_request:
     types: [labeled]
 
 permissions: {}
 
 jobs:
   review:
-    uses: GafferAI/.github/.github/workflows/agent-review.yml@bb03d48aab139bb51155c26d61093edd7fc32e0d
+    uses: GafferAI/.github/.github/workflows/agent-review.yml@045fd90afbf03a77a145ad782b740b003bfe631a
     permissions:
       contents: read
       pull-requests: read
