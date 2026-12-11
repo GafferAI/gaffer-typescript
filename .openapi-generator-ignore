@@ -1,0 +1,7 @@
+.gitignore
+.npmignore
+README.md
+package.json
+tsconfig.json
+tsconfig.esm.json
+src/client.ts
