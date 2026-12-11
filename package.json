@@ -1,0 +1,35 @@
+{
+  "name": "gaffer",
+  "version": "1.0.0",
+  "description": "TypeScript SDK for the Gaffer API",
+  "license": "MIT",
+  "author": "Gaffer",
+  "homepage": "https://gaffer.team",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GafferAI/gaffer-typescript.git"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    }
+  },
+  "main": "./dist/client.js",
+  "types": "./dist/client.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.0",
+    "typescript": "^7.0.2"
+  }
+}
