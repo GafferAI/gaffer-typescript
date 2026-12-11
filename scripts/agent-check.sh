@@ -7,5 +7,4 @@ cd "$(dirname "$0")/.."
 mkdir -p /tmp/gaffer-check
 
 # regenerate.sh also builds dist/ with tsc --strict, so its log holds any type errors.
-version="$(node -p "require('./package.json').version")"
-./regenerate.sh "$version" > /tmp/gaffer-check/regenerate.log 2>&1 || { tail -50 /tmp/gaffer-check/regenerate.log; exit 1; }
+./regenerate.sh > /tmp/gaffer-check/regenerate.log 2>&1 || { tail -50 /tmp/gaffer-check/regenerate.log; exit 1; }
