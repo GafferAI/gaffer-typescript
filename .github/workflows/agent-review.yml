@@ -1,0 +1,20 @@
+name: Gaffer Agent review
+
+on:
+  pull_request_target:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  review:
+    uses: GafferAI/.github/.github/workflows/agent-review.yml@bb03d48aab139bb51155c26d61093edd7fc32e0d
+    permissions:
+      contents: read
+      pull-requests: read
+    secrets:
+      GAFFER_AGENT_API_KEY: ${{ secrets.GAFFER_AGENT_API_KEY }}
+      GAFFER_AGENT_BASE_URL: ${{ secrets.GAFFER_AGENT_BASE_URL }}
+      GAFFER_AGENT_MODEL: ${{ secrets.GAFFER_AGENT_MODEL }}
+      GAFFER_AGENT_APP_ID: ${{ secrets.GAFFER_AGENT_APP_ID }}
+      GAFFER_AGENT_APP_KEY: ${{ secrets.GAFFER_AGENT_APP_KEY }}

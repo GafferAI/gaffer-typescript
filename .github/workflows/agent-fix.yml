@@ -1,0 +1,20 @@
+name: Gaffer Agent fix
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  fix:
+    uses: GafferAI/.github/.github/workflows/agent-fix.yml@bb03d48aab139bb51155c26d61093edd7fc32e0d
+    permissions:
+      contents: read
+      issues: write
+    secrets:
+      GAFFER_AGENT_API_KEY: ${{ secrets.GAFFER_AGENT_API_KEY }}
+      GAFFER_AGENT_BASE_URL: ${{ secrets.GAFFER_AGENT_BASE_URL }}
+      GAFFER_AGENT_MODEL: ${{ secrets.GAFFER_AGENT_MODEL }}
+      GAFFER_AGENT_APP_ID: ${{ secrets.GAFFER_AGENT_APP_ID }}
+      GAFFER_AGENT_APP_KEY: ${{ secrets.GAFFER_AGENT_APP_KEY }}
