@@ -9,13 +9,13 @@ dependencies and uses the global `fetch`.
 Install from GitHub, pinned to a release so upgrades happen when you choose:
 
 ```sh
-npm install github:GafferAI/gaffer-typescript#v1.0.0
+npm install github:GafferAI/gaffer-typescript#v1.1.0
 ```
 
-In `package.json` the same pin reads `"gaffer": "github:GafferAI/gaffer-typescript#v1.0.0"`.
+In `package.json` the same pin reads `"gaffer": "github:GafferAI/gaffer-typescript#v1.1.0"`.
 npm 12 refuses git dependencies unless you allow them: pass `--allow-git=root`, or add
 `allow-git=root` to your project's `.npmrc`. With pnpm, use
-`pnpm add github:GafferAI/gaffer-typescript#v1.0.0`.
+`pnpm add github:GafferAI/gaffer-typescript#v1.1.0`.
 
 ## Usage
 
