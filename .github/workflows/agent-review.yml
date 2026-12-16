@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   review:
-    uses: GafferAI/.github/.github/workflows/agent-review.yml@3172b1d596b093e6f1578d046403add28b959728
+    uses: GafferAI/.github/.github/workflows/agent-review.yml@3e7606a54fb2a36ed51cdb96230ad14417da7d4f
     permissions:
       contents: read
       pull-requests: read
