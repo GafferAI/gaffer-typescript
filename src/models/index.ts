@@ -21,4 +21,6 @@ export * from './TraitCatalog.js';
 export * from './TraitComparison.js';
 export * from './TraitDefinition.js';
 export * from './TraitDifference.js';
+export * from './TraitPlayer.js';
 export * from './TraitScope.js';
+export * from './TraitSearch.js';

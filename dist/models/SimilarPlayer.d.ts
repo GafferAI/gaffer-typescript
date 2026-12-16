@@ -34,7 +34,7 @@ export interface SimilarPlayer {
      */
     evidence: number;
     /**
-     * Cosine similarity of the two style profiles, measured from the average player, clamped to -1–1 and rounded to 2 decimals. 1 means both players differ from the average player in the same way, 0 unrelated, -1 opposite.
+     * How alike the two style profiles are, from 0 to 1, rounded to 2 decimals. The score compares how each player differs from the average player. 1 is identical, 0.5 is a typical pair of players, 0.95 is the same player in two samples, and 0 is opposite.
      * @type {number}
      * @memberof SimilarPlayer
      */

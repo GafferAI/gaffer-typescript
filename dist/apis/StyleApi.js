@@ -12,7 +12,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime.js';
-import { PlayerTraitsFromJSON, SimilarPlayersFromJSON, TraitCatalogFromJSON, TraitComparisonFromJSON, } from '../models/index.js';
+import { PlayerTraitsFromJSON, SimilarPlayersFromJSON, TraitCatalogFromJSON, TraitComparisonFromJSON, TraitSearchFromJSON, } from '../models/index.js';
 /**
  *
  */
@@ -56,7 +56,7 @@ export class StyleApi extends runtime.BaseAPI {
         return await response.value();
     }
     /**
-     * Traits over the matches selected by `season` and `club_id`; without filters, over the player\'s whole career. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
+     * Traits over the matches selected by `season` and `club_id`. Without `season`, over the player\'s last finished season and the season in progress: the latest season with matches in a covered competition whose season has ended, plus the matches of seasons that have not ended. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
      * Get a player\'s style traits
      */
     async getPlayerStyleRaw(requestParameters, initOverrides) {
@@ -88,7 +88,7 @@ export class StyleApi extends runtime.BaseAPI {
         return new runtime.JSONApiResponse(response, (jsonValue) => PlayerTraitsFromJSON(jsonValue));
     }
     /**
-     * Traits over the matches selected by `season` and `club_id`; without filters, over the player\'s whole career. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
+     * Traits over the matches selected by `season` and `club_id`. Without `season`, over the player\'s last finished season and the season in progress: the latest season with matches in a covered competition whose season has ended, plus the matches of seasons that have not ended. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
      * Get a player\'s style traits
      */
     async getPlayerStyle(requestParameters, initOverrides) {
@@ -160,6 +160,51 @@ export class StyleApi extends runtime.BaseAPI {
      */
     async listStyleTraits(initOverrides) {
         const response = await this.listStyleTraitsRaw(initOverrides);
+        return await response.value();
+    }
+    /**
+     * Gives the players whose career style profile is nearest to the trait values that you request. The nearest player is first. To find the players that are nearest to one player on some traits, give `player_id`. [Search by traits](https://docs.gaffer.team/style#search-by-traits) tells how the targets and the distance work.  A profile uses only the matches in the competitions that your license covers. Thus, a player who does not have enough covered open-play minutes for a profile is not in the results.
+     * Search players by style traits
+     */
+    async searchStylePlayersRaw(requestParameters, initOverrides) {
+        if (requestParameters['trait'] == null) {
+            throw new runtime.RequiredError('trait', 'Required parameter "trait" was null or undefined when calling searchStylePlayers().');
+        }
+        const queryParameters = {};
+        if (requestParameters['trait'] != null) {
+            queryParameters['trait'] = requestParameters['trait'];
+        }
+        if (requestParameters['player_id'] != null) {
+            queryParameters['player_id'] = requestParameters['player_id'];
+        }
+        if (requestParameters['id_source'] != null) {
+            queryParameters['id_source'] = requestParameters['id_source'];
+        }
+        if (requestParameters['limit'] != null) {
+            queryParameters['limit'] = requestParameters['limit'];
+        }
+        if (requestParameters['min_evidence'] != null) {
+            queryParameters['min_evidence'] = requestParameters['min_evidence'];
+        }
+        const headerParameters = {};
+        if (this.configuration && this.configuration.apiKey) {
+            headerParameters["X-API-Key"] = await this.configuration.apiKey("X-API-Key"); // apiToken authentication
+        }
+        let urlPath = `/v1/style/players`;
+        const response = await this.request({
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+        return new runtime.JSONApiResponse(response, (jsonValue) => TraitSearchFromJSON(jsonValue));
+    }
+    /**
+     * Gives the players whose career style profile is nearest to the trait values that you request. The nearest player is first. To find the players that are nearest to one player on some traits, give `player_id`. [Search by traits](https://docs.gaffer.team/style#search-by-traits) tells how the targets and the distance work.  A profile uses only the matches in the competitions that your license covers. Thus, a player who does not have enough covered open-play minutes for a profile is not in the results.
+     * Search players by style traits
+     */
+    async searchStylePlayers(requestParameters, initOverrides) {
+        const response = await this.searchStylePlayersRaw(requestParameters, initOverrides);
         return await response.value();
     }
 }

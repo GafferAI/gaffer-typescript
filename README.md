@@ -42,13 +42,7 @@ handle keys you don't know. `client.style.listStyleTraits()` returns the current
 You can also pass the key directly with `new Gaffer({ apiKey: "..." })`. Keep it out of source
 control; an environment variable or a secrets manager is the safer place for it.
 
-### Sandbox
-
-Point the client at the sandbox with `baseURL`, or set `GAFFER_BASE_URL`:
-
-```ts
-const client = new Gaffer({ baseURL: "https://sandbox.gaffer.team" });
-```
+The client calls `https://api.gaffer.team`. To use another host, pass `baseURL` or set `GAFFER_BASE_URL`.
 
 ## Endpoints
 
@@ -60,6 +54,7 @@ const client = new Gaffer({ baseURL: "https://sandbox.gaffer.team" });
 | `client.style.getSimilarStylePlayers({ id, limit, min_evidence })` | `GET /v1/players/{id}/style/similar` |
 | `client.style.comparePlayerStyle({ id, other_id })` | `GET /v1/players/{id}/style/compare/{other_id}` |
 | `client.style.listStyleTraits()` | `GET /v1/style/traits` |
+| `client.style.searchStylePlayers({ trait, player_id, limit, min_evidence })` | `GET /v1/style/players` |
 | `client.competitions.listCompetitions({ coverage, limit, offset })` | `GET /v1/competitions` |
 | `client.health.getHealth()` | `GET /health` |
 
@@ -99,8 +94,8 @@ The plain string `"transfermarkt"` works too.
 
 ### Seasons and clubs
 
-Style profiles cover all of a player's matches by default. Narrow them to one or more seasons, or
-to one club:
+By default a style profile covers the player's last finished season and the season in progress.
+Choose other seasons with `season`, or narrow it to one club with `club_id`:
 
 ```ts
 const seasons = await client.style.getPlayerStyle({ id: 101, season: new Set(["2023/24", "2024/25"]) });
