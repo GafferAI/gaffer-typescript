@@ -42,6 +42,8 @@ handle keys you don't know. `client.style.listStyleTraits()` returns the current
 You can also pass the key directly with `new Gaffer({ apiKey: "..." })`. Keep it out of source
 control; an environment variable or a secrets manager is the safer place for it.
 
+The client calls `https://api.gaffer.team`. To use another host, pass `baseURL` or set `GAFFER_BASE_URL`.
+
 ## Endpoints
 
 | Method | Endpoint |
