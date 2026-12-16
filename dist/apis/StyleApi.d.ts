@@ -10,7 +10,7 @@
  * Do not edit the class manually.
  */
 import * as runtime from '../runtime.js';
-import type { ExternalSource, PlayerTraits, SimilarPlayers, TraitCatalog, TraitComparison } from '../models/index.js';
+import type { ExternalSource, PlayerTraits, SimilarPlayers, TraitCatalog, TraitComparison, TraitSearch } from '../models/index.js';
 export interface ComparePlayerStyleRequest {
     id: number;
     other_id: number;
@@ -24,6 +24,13 @@ export interface GetPlayerStyleRequest {
 }
 export interface GetSimilarStylePlayersRequest {
     id: number;
+    id_source?: ExternalSource;
+    limit?: number;
+    min_evidence?: number;
+}
+export interface SearchStylePlayersRequest {
+    trait: Array<string>;
+    player_id?: number;
     id_source?: ExternalSource;
     limit?: number;
     min_evidence?: number;
@@ -43,12 +50,12 @@ export declare class StyleApi extends runtime.BaseAPI {
      */
     comparePlayerStyle(requestParameters: ComparePlayerStyleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TraitComparison>;
     /**
-     * Traits over the matches selected by `season` and `club_id`; without filters, over the player\'s whole career. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
+     * Traits over the matches selected by `season` and `club_id`. Without `season`, over the player\'s last finished season and the season in progress: the latest season with matches in a covered competition whose season has ended, plus the matches of seasons that have not ended. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
      * Get a player\'s style traits
      */
     getPlayerStyleRaw(requestParameters: GetPlayerStyleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PlayerTraits>>;
     /**
-     * Traits over the matches selected by `season` and `club_id`; without filters, over the player\'s whole career. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
+     * Traits over the matches selected by `season` and `club_id`. Without `season`, over the player\'s last finished season and the season in progress: the latest season with matches in a covered competition whose season has ended, plus the matches of seasons that have not ended. Each match counts in proportion to its open-play minutes. Filters combine: every season listed, at the club when one is given. Each filter must match: a season or club with no matches for the player returns 404 `no-data`, even when the other filters match. Only matches in competitions your license covers are used, and `scope` lists what went in. Returns 403 when the player has data in the selected scope but none of it is covered.
      * Get a player\'s style traits
      */
     getPlayerStyle(requestParameters: GetPlayerStyleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PlayerTraits>;
@@ -72,4 +79,14 @@ export declare class StyleApi extends runtime.BaseAPI {
      * List style traits
      */
     listStyleTraits(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TraitCatalog>;
+    /**
+     * Gives the players whose career style profile is nearest to the trait values that you request. The nearest player is first. To find the players that are nearest to one player on some traits, give `player_id`. [Search by traits](https://docs.gaffer.team/style#search-by-traits) tells how the targets and the distance work.  A profile uses only the matches in the competitions that your license covers. Thus, a player who does not have enough covered open-play minutes for a profile is not in the results.
+     * Search players by style traits
+     */
+    searchStylePlayersRaw(requestParameters: SearchStylePlayersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TraitSearch>>;
+    /**
+     * Gives the players whose career style profile is nearest to the trait values that you request. The nearest player is first. To find the players that are nearest to one player on some traits, give `player_id`. [Search by traits](https://docs.gaffer.team/style#search-by-traits) tells how the targets and the distance work.  A profile uses only the matches in the competitions that your license covers. Thus, a player who does not have enough covered open-play minutes for a profile is not in the results.
+     * Search players by style traits
+     */
+    searchStylePlayers(requestParameters: SearchStylePlayersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TraitSearch>;
 }

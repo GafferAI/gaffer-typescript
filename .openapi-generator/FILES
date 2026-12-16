@@ -23,7 +23,9 @@ docs/TraitCatalog.md
 docs/TraitComparison.md
 docs/TraitDefinition.md
 docs/TraitDifference.md
+docs/TraitPlayer.md
 docs/TraitScope.md
+docs/TraitSearch.md
 src/apis/CompetitionsApi.ts
 src/apis/HealthApi.ts
 src/apis/PlayersApi.ts
@@ -51,6 +53,8 @@ src/models/TraitCatalog.ts
 src/models/TraitComparison.ts
 src/models/TraitDefinition.ts
 src/models/TraitDifference.ts
+src/models/TraitPlayer.ts
 src/models/TraitScope.ts
+src/models/TraitSearch.ts
 src/models/index.ts
 src/runtime.ts

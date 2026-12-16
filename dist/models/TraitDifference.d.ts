@@ -34,7 +34,7 @@ export interface TraitDifference {
      */
     difference: number;
     /**
-     * This trait's part of `similarity`: positive where both players lean the same way from the average player on it, negative where they lean opposite ways. The parts of all traits add up to `similarity` exactly as shown.
+     * The signed share of this trait in `similarity`. A positive value pulls the two players together: they differ from the average player in the same direction on this trait. A negative value pushes them apart. The absolute values of all traits add up to 1 exactly as shown.
      * @type {number}
      * @memberof TraitDifference
      */
