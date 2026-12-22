@@ -1,4 +1,4 @@
-import { CompetitionsApi, HealthApi, PlayersApi, StyleApi, type Problem } from "./index.js";
+import { BehaviourApi, ClubsApi, CompetitionsApi, HealthApi, PhysicalApi, PlayersApi, ProfilesApi, SimilarityApi, StyleApi, type Problem } from "./index.js";
 export * from "./index.js";
 export interface ClientOptions {
     apiKey?: string;
@@ -38,8 +38,13 @@ export declare class Gaffer {
     static UnprocessableEntityError: typeof UnprocessableEntityError;
     static ServiceError: typeof ServiceError;
     readonly players: PlayersApi;
-    readonly style: StyleApi;
+    readonly clubs: ClubsApi;
     readonly competitions: CompetitionsApi;
+    readonly style: StyleApi;
+    readonly behaviour: BehaviourApi;
+    readonly physical: PhysicalApi;
+    readonly similarity: SimilarityApi;
+    readonly profiles: ProfilesApi;
     readonly health: HealthApi;
     constructor({ apiKey, baseURL, }?: ClientOptions);
 }

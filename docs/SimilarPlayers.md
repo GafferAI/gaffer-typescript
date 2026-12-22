@@ -7,7 +7,8 @@
 Name | Type
 ------------ | -------------
 `player_id` | number
-`evidence` | number
+`selection` | [Selection](Selection.md)
+`groups` | [{ [key: string]: SimilarPlayersGroupsValue; }](SimilarPlayersGroupsValue.md)
 `data` | [Array&lt;SimilarPlayer&gt;](SimilarPlayer.md)
 
 ## Example
@@ -18,7 +19,8 @@ import type { SimilarPlayers } from 'gaffer'
 // TODO: Update the object below with actual values
 const example = {
   "player_id": null,
-  "evidence": null,
+  "selection": null,
+  "groups": null,
   "data": null,
 } satisfies SimilarPlayers
 

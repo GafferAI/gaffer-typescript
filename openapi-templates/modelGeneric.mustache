@@ -60,6 +60,9 @@ export function {{classname}}FromJSONTyped(json: any, ignoreDiscriminator: boole
         {{#additionalPropertiesType}}
             ...json,
         {{/additionalPropertiesType}}
+        {{^hasRequired}}
+        ...json,
+        {{/hasRequired}}
         {{#vars}}
         {{#isPrimitiveType}}
         {{#isArray}}
@@ -143,6 +146,9 @@ export function {{classname}}ToJSONTyped(value?: {{#hasReadOnly}}Omit<{{classnam
         {{#additionalPropertiesType}}
             ...value,
         {{/additionalPropertiesType}}
+        {{^hasRequired}}
+        ...value,
+        {{/hasRequired}}
         {{#vars}}
         {{^isReadOnly}}
         {{#isPrimitiveType}}

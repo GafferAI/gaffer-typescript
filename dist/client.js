@@ -1,4 +1,4 @@
-import { CompetitionsApi, Configuration, HealthApi, PlayersApi, ProblemFromJSON, StyleApi, VERSION, } from "./index.js";
+import { BehaviourApi, ClubsApi, CompetitionsApi, Configuration, HealthApi, PhysicalApi, PlayersApi, ProblemFromJSON, ProfilesApi, SimilarityApi, StyleApi, VERSION, instanceOfProblem, querystring, } from "./index.js";
 export * from "./index.js";
 export class GafferError extends Error {
     name = this.constructor.name;
@@ -36,15 +36,27 @@ const errors = {
     409: ConflictError,
     422: UnprocessableEntityError,
 };
+// A proxy in front of the API can answer with any body, also under a JSON content type.
+function parseProblem(body) {
+    try {
+        const json = JSON.parse(body);
+        return instanceOfProblem(json) ? ProblemFromJSON(json) : undefined;
+    }
+    catch {
+        return undefined;
+    }
+}
 async function throwOnError({ response }) {
     if (response.ok) {
         return;
     }
-    const problem = response.headers.get("Content-Type")?.includes("json")
-        ? ProblemFromJSON(await response.json())
-        : undefined;
+    const problem = parseProblem(await response.text());
     const ErrorClass = response.status >= 500 ? ServiceError : (errors[response.status] ?? APIError);
     throw new ErrorClass(response.status, response.headers, problem);
+}
+// An empty Set means the same as leaving the parameter out; the generator would send `include=`.
+function stringifyQuery(query) {
+    return querystring(Object.fromEntries(Object.entries(query).filter(([, value]) => !(value instanceof Set && value.size === 0))));
 }
 const process = globalThis.process;
 export class Gaffer {
@@ -58,23 +70,34 @@ export class Gaffer {
     static UnprocessableEntityError = UnprocessableEntityError;
     static ServiceError = ServiceError;
     players;
-    style;
+    clubs;
     competitions;
+    style;
+    behaviour;
+    physical;
+    similarity;
+    profiles;
     health;
-    constructor({ apiKey = process?.env.GAFFER_API_KEY, baseURL = process?.env.GAFFER_BASE_URL, } = {}) {
+    constructor({ apiKey = process?.env?.GAFFER_API_KEY, baseURL = process?.env?.GAFFER_BASE_URL, } = {}) {
         if (!apiKey) {
             throw new GafferError("Pass apiKey or set the GAFFER_API_KEY environment variable.");
         }
         const configuration = new Configuration({
-            basePath: baseURL,
+            basePath: baseURL || undefined,
             apiKey,
+            queryParamsStringify: stringifyQuery,
             // Browsers either drop User-Agent or, like Firefox, send it and fail the CORS preflight.
             headers: process ? { "User-Agent": `gaffer-typescript/${VERSION}` } : {},
             middleware: [{ post: throwOnError }],
         });
         this.players = new PlayersApi(configuration);
-        this.style = new StyleApi(configuration);
+        this.clubs = new ClubsApi(configuration);
         this.competitions = new CompetitionsApi(configuration);
+        this.style = new StyleApi(configuration);
+        this.behaviour = new BehaviourApi(configuration);
+        this.physical = new PhysicalApi(configuration);
+        this.similarity = new SimilarityApi(configuration);
+        this.profiles = new ProfilesApi(configuration);
         this.health = new HealthApi(configuration);
     }
 }
