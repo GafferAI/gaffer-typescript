@@ -28,7 +28,7 @@ export interface MeasuredTraitDifference {
      */
     other_value: number | null;
     /**
-     * The unit of the trait's values, metric where it applies, e.g. "km/h". Null when the trait has no unit.
+     * The unit of the trait's values, metric where it applies, e.g. "seconds". Null when the trait has no unit.
      * @type {string}
      * @memberof MeasuredTraitDifference
      */

@@ -16,7 +16,6 @@
 export declare const Group: {
     readonly Style: 'style';
     readonly Behaviour: 'behaviour';
-    readonly Physical: 'physical';
 };
 export type Group = typeof Group[keyof typeof Group];
 export declare function instanceOfGroup(value: any): boolean;

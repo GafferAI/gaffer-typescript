@@ -4,7 +4,6 @@ import {
   CompetitionsApi,
   Configuration,
   HealthApi,
-  PhysicalApi,
   PlayersApi,
   ProblemFromJSON,
   ProfilesApi,
@@ -100,7 +99,6 @@ export class Gaffer {
   readonly competitions: CompetitionsApi;
   readonly style: StyleApi;
   readonly behaviour: BehaviourApi;
-  readonly physical: PhysicalApi;
   readonly similarity: SimilarityApi;
   readonly profiles: ProfilesApi;
   readonly health: HealthApi;
@@ -125,7 +123,6 @@ export class Gaffer {
     this.competitions = new CompetitionsApi(configuration);
     this.style = new StyleApi(configuration);
     this.behaviour = new BehaviourApi(configuration);
-    this.physical = new PhysicalApi(configuration);
     this.similarity = new SimilarityApi(configuration);
     this.profiles = new ProfilesApi(configuration);
     this.health = new HealthApi(configuration);

@@ -31,7 +31,6 @@ export function ProfileTargetsFromJSONTyped(json, ignoreDiscriminator) {
         ...json,
         'style': json['style'] == null ? undefined : (mapValues(json['style'], StyleTargetFromJSON)),
         'behaviour': json['behaviour'] == null ? undefined : (mapValues(json['behaviour'], MeasuredTargetFromJSON)),
-        'physical': json['physical'] == null ? undefined : (mapValues(json['physical'], MeasuredTargetFromJSON)),
     };
 }
 export function ProfileTargetsToJSON(json) {
@@ -45,6 +44,5 @@ export function ProfileTargetsToJSONTyped(value, ignoreDiscriminator = false) {
         ...value,
         'style': value['style'] == null ? undefined : (mapValues(value['style'], StyleTargetToJSON)),
         'behaviour': value['behaviour'] == null ? undefined : (mapValues(value['behaviour'], MeasuredTargetToJSON)),
-        'physical': value['physical'] == null ? undefined : (mapValues(value['physical'], MeasuredTargetToJSON)),
     };
 }

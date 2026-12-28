@@ -33,14 +33,6 @@ export interface ProfileTargets {
     behaviour?: {
         [key: string]: MeasuredTarget;
     };
-    /**
-     * Targets by key from /v1/physical/traits.
-     * @type {{ [key: string]: MeasuredTarget; }}
-     * @memberof ProfileTargets
-     */
-    physical?: {
-        [key: string]: MeasuredTarget;
-    };
 }
 /**
  * Check if a given object implements the ProfileTargets interface.

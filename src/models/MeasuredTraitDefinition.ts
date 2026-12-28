@@ -38,7 +38,7 @@ export interface MeasuredTraitDefinition {
      */
     description: string;
     /**
-     * The unit of the trait's values, metric where it applies, e.g. "km/h". Null when the trait has no unit.
+     * The unit of the trait's values, metric where it applies, e.g. "seconds". Null when the trait has no unit.
      * @type {string}
      * @memberof MeasuredTraitDefinition
      */

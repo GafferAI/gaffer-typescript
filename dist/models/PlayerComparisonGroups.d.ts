@@ -29,12 +29,6 @@ export interface PlayerComparisonGroups {
      * @memberof PlayerComparisonGroups
      */
     behaviour?: MeasuredGroupComparison;
-    /**
-     *
-     * @type {MeasuredGroupComparison}
-     * @memberof PlayerComparisonGroups
-     */
-    physical?: MeasuredGroupComparison;
 }
 /**
  * Check if a given object implements the PlayerComparisonGroups interface.

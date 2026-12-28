@@ -9,7 +9,6 @@ Name | Type
 ------------ | -------------
 `style` | [ProfileGroupComparison](ProfileGroupComparison.md)
 `behaviour` | [MeasuredProfileGroupComparison](MeasuredProfileGroupComparison.md)
-`physical` | [MeasuredProfileGroupComparison](MeasuredProfileGroupComparison.md)
 
 ## Example
 
@@ -20,7 +19,6 @@ import type { ProfileComparisonGroups } from 'gaffer'
 const example = {
   "style": null,
   "behaviour": null,
-  "physical": null,
 } satisfies ProfileComparisonGroups
 
 console.log(example)

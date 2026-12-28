@@ -30,7 +30,6 @@ export function ProfileComparisonGroupsFromJSONTyped(json, ignoreDiscriminator) 
         ...json,
         'style': json['style'] == null ? undefined : ProfileGroupComparisonFromJSON(json['style']),
         'behaviour': json['behaviour'] == null ? undefined : MeasuredProfileGroupComparisonFromJSON(json['behaviour']),
-        'physical': json['physical'] == null ? undefined : MeasuredProfileGroupComparisonFromJSON(json['physical']),
     };
 }
 export function ProfileComparisonGroupsToJSON(json) {
@@ -44,6 +43,5 @@ export function ProfileComparisonGroupsToJSONTyped(value, ignoreDiscriminator = 
         ...value,
         'style': ProfileGroupComparisonToJSON(value['style']),
         'behaviour': MeasuredProfileGroupComparisonToJSON(value['behaviour']),
-        'physical': MeasuredProfileGroupComparisonToJSON(value['physical']),
     };
 }

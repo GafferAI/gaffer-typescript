@@ -34,13 +34,13 @@ export interface MeasuredGroupComparison {
      */
     similarity: number | null;
     /**
-     * How reliable the player's traits are, based on the minutes behind them: minutes in view for `physical`, open-play minutes for the other groups. Closer to 1 means more data. From 0 to 1, rounded to 2 decimals; the same for every trait in the group.
+     * How reliable the player's traits are, based on the open-play minutes behind them. Closer to 1 means more data. From 0 to 1, rounded to 2 decimals; the same for every trait in the group.
      * @type {number}
      * @memberof MeasuredGroupComparison
      */
     evidence: number;
     /**
-     * How reliable the player's traits are, based on the minutes behind them: minutes in view for `physical`, open-play minutes for the other groups. Closer to 1 means more data. From 0 to 1, rounded to 2 decimals; the same for every trait in the group.
+     * How reliable the player's traits are, based on the open-play minutes behind them. Closer to 1 means more data. From 0 to 1, rounded to 2 decimals; the same for every trait in the group.
      * @type {number}
      * @memberof MeasuredGroupComparison
      */

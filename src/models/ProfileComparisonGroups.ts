@@ -46,12 +46,6 @@ export interface ProfileComparisonGroups {
      * @memberof ProfileComparisonGroups
      */
     behaviour?: MeasuredProfileGroupComparison;
-    /**
-     * 
-     * @type {MeasuredProfileGroupComparison}
-     * @memberof ProfileComparisonGroups
-     */
-    physical?: MeasuredProfileGroupComparison;
 }
 
 /**
@@ -74,7 +68,6 @@ export function ProfileComparisonGroupsFromJSONTyped(json: any, ignoreDiscrimina
         ...json,
         'style': json['style'] == null ? undefined : ProfileGroupComparisonFromJSON(json['style']),
         'behaviour': json['behaviour'] == null ? undefined : MeasuredProfileGroupComparisonFromJSON(json['behaviour']),
-        'physical': json['physical'] == null ? undefined : MeasuredProfileGroupComparisonFromJSON(json['physical']),
     };
 }
 
@@ -92,7 +85,6 @@ export function ProfileComparisonGroupsToJSONTyped(value?: ProfileComparisonGrou
         ...value,
         'style': ProfileGroupComparisonToJSON(value['style']),
         'behaviour': MeasuredProfileGroupComparisonToJSON(value['behaviour']),
-        'physical': MeasuredProfileGroupComparisonToJSON(value['physical']),
     };
 }
 

@@ -46,12 +46,6 @@ export interface ProfileMatchGroups {
      * @memberof ProfileMatchGroups
      */
     behaviour?: MeasuredProfileGroupMatch;
-    /**
-     * 
-     * @type {MeasuredProfileGroupMatch}
-     * @memberof ProfileMatchGroups
-     */
-    physical?: MeasuredProfileGroupMatch;
 }
 
 /**
@@ -74,7 +68,6 @@ export function ProfileMatchGroupsFromJSONTyped(json: any, ignoreDiscriminator: 
         ...json,
         'style': json['style'] == null ? undefined : ProfileGroupMatchFromJSON(json['style']),
         'behaviour': json['behaviour'] == null ? undefined : MeasuredProfileGroupMatchFromJSON(json['behaviour']),
-        'physical': json['physical'] == null ? undefined : MeasuredProfileGroupMatchFromJSON(json['physical']),
     };
 }
 
@@ -92,7 +85,6 @@ export function ProfileMatchGroupsToJSONTyped(value?: ProfileMatchGroups | null,
         ...value,
         'style': ProfileGroupMatchToJSON(value['style']),
         'behaviour': MeasuredProfileGroupMatchToJSON(value['behaviour']),
-        'physical': MeasuredProfileGroupMatchToJSON(value['physical']),
     };
 }
 

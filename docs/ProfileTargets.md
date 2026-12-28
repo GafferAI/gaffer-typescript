@@ -9,7 +9,6 @@ Name | Type
 ------------ | -------------
 `style` | [{ [key: string]: StyleTarget; }](StyleTarget.md)
 `behaviour` | [{ [key: string]: MeasuredTarget; }](MeasuredTarget.md)
-`physical` | [{ [key: string]: MeasuredTarget; }](MeasuredTarget.md)
 
 ## Example
 
@@ -20,7 +19,6 @@ import type { ProfileTargets } from 'gaffer'
 const example = {
   "style": null,
   "behaviour": null,
-  "physical": null,
 } satisfies ProfileTargets
 
 console.log(example)

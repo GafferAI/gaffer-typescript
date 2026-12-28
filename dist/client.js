@@ -1,4 +1,4 @@
-import { BehaviourApi, ClubsApi, CompetitionsApi, Configuration, HealthApi, PhysicalApi, PlayersApi, ProblemFromJSON, ProfilesApi, SimilarityApi, StyleApi, VERSION, instanceOfProblem, querystring, } from "./index.js";
+import { BehaviourApi, ClubsApi, CompetitionsApi, Configuration, HealthApi, PlayersApi, ProblemFromJSON, ProfilesApi, SimilarityApi, StyleApi, VERSION, instanceOfProblem, querystring, } from "./index.js";
 export * from "./index.js";
 export class GafferError extends Error {
     name = this.constructor.name;
@@ -74,7 +74,6 @@ export class Gaffer {
     competitions;
     style;
     behaviour;
-    physical;
     similarity;
     profiles;
     health;
@@ -95,7 +94,6 @@ export class Gaffer {
         this.competitions = new CompetitionsApi(configuration);
         this.style = new StyleApi(configuration);
         this.behaviour = new BehaviourApi(configuration);
-        this.physical = new PhysicalApi(configuration);
         this.similarity = new SimilarityApi(configuration);
         this.profiles = new ProfilesApi(configuration);
         this.health = new HealthApi(configuration);

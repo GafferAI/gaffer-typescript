@@ -30,7 +30,6 @@ export function PlayerComparisonGroupsFromJSONTyped(json, ignoreDiscriminator) {
         ...json,
         'style': json['style'] == null ? undefined : GroupComparisonFromJSON(json['style']),
         'behaviour': json['behaviour'] == null ? undefined : MeasuredGroupComparisonFromJSON(json['behaviour']),
-        'physical': json['physical'] == null ? undefined : MeasuredGroupComparisonFromJSON(json['physical']),
     };
 }
 export function PlayerComparisonGroupsToJSON(json) {
@@ -44,6 +43,5 @@ export function PlayerComparisonGroupsToJSONTyped(value, ignoreDiscriminator = f
         ...value,
         'style': GroupComparisonToJSON(value['style']),
         'behaviour': MeasuredGroupComparisonToJSON(value['behaviour']),
-        'physical': MeasuredGroupComparisonToJSON(value['physical']),
     };
 }

@@ -24,7 +24,6 @@ docs/MeasuredTraitCatalog.md
 docs/MeasuredTraitDefinition.md
 docs/MeasuredTraitDifference.md
 docs/Pagination.md
-docs/PhysicalApi.md
 docs/Player.md
 docs/PlayerComparison.md
 docs/PlayerComparisonGroups.md
@@ -65,7 +64,6 @@ src/apis/BehaviourApi.ts
 src/apis/ClubsApi.ts
 src/apis/CompetitionsApi.ts
 src/apis/HealthApi.ts
-src/apis/PhysicalApi.ts
 src/apis/PlayersApi.ts
 src/apis/ProfilesApi.ts
 src/apis/SimilarityApi.ts

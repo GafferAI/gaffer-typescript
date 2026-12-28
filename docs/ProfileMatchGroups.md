@@ -9,7 +9,6 @@ Name | Type
 ------------ | -------------
 `style` | [ProfileGroupMatch](ProfileGroupMatch.md)
 `behaviour` | [MeasuredProfileGroupMatch](MeasuredProfileGroupMatch.md)
-`physical` | [MeasuredProfileGroupMatch](MeasuredProfileGroupMatch.md)
 
 ## Example
 
@@ -20,7 +19,6 @@ import type { ProfileMatchGroups } from 'gaffer'
 const example = {
   "style": null,
   "behaviour": null,
-  "physical": null,
 } satisfies ProfileMatchGroups
 
 console.log(example)

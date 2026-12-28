@@ -1,4 +1,4 @@
-import { BehaviourApi, ClubsApi, CompetitionsApi, HealthApi, PhysicalApi, PlayersApi, ProfilesApi, SimilarityApi, StyleApi, type Problem } from "./index.js";
+import { BehaviourApi, ClubsApi, CompetitionsApi, HealthApi, PlayersApi, ProfilesApi, SimilarityApi, StyleApi, type Problem } from "./index.js";
 export * from "./index.js";
 export interface ClientOptions {
     apiKey?: string;
@@ -42,7 +42,6 @@ export declare class Gaffer {
     readonly competitions: CompetitionsApi;
     readonly style: StyleApi;
     readonly behaviour: BehaviourApi;
-    readonly physical: PhysicalApi;
     readonly similarity: SimilarityApi;
     readonly profiles: ProfilesApi;
     readonly health: HealthApi;

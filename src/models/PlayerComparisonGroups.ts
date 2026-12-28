@@ -46,12 +46,6 @@ export interface PlayerComparisonGroups {
      * @memberof PlayerComparisonGroups
      */
     behaviour?: MeasuredGroupComparison;
-    /**
-     * 
-     * @type {MeasuredGroupComparison}
-     * @memberof PlayerComparisonGroups
-     */
-    physical?: MeasuredGroupComparison;
 }
 
 /**
@@ -74,7 +68,6 @@ export function PlayerComparisonGroupsFromJSONTyped(json: any, ignoreDiscriminat
         ...json,
         'style': json['style'] == null ? undefined : GroupComparisonFromJSON(json['style']),
         'behaviour': json['behaviour'] == null ? undefined : MeasuredGroupComparisonFromJSON(json['behaviour']),
-        'physical': json['physical'] == null ? undefined : MeasuredGroupComparisonFromJSON(json['physical']),
     };
 }
 
@@ -92,7 +85,6 @@ export function PlayerComparisonGroupsToJSONTyped(value?: PlayerComparisonGroups
         ...value,
         'style': GroupComparisonToJSON(value['style']),
         'behaviour': MeasuredGroupComparisonToJSON(value['behaviour']),
-        'physical': MeasuredGroupComparisonToJSON(value['physical']),
     };
 }
 

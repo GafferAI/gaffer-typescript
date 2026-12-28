@@ -46,12 +46,6 @@ export interface ProfileTargets {
      * @memberof ProfileTargets
      */
     behaviour?: { [key: string]: MeasuredTarget; };
-    /**
-     * Targets by key from /v1/physical/traits.
-     * @type {{ [key: string]: MeasuredTarget; }}
-     * @memberof ProfileTargets
-     */
-    physical?: { [key: string]: MeasuredTarget; };
 }
 
 /**
@@ -74,7 +68,6 @@ export function ProfileTargetsFromJSONTyped(json: any, ignoreDiscriminator: bool
         ...json,
         'style': json['style'] == null ? undefined : (mapValues(json['style'], StyleTargetFromJSON)),
         'behaviour': json['behaviour'] == null ? undefined : (mapValues(json['behaviour'], MeasuredTargetFromJSON)),
-        'physical': json['physical'] == null ? undefined : (mapValues(json['physical'], MeasuredTargetFromJSON)),
     };
 }
 
@@ -92,7 +85,6 @@ export function ProfileTargetsToJSONTyped(value?: ProfileTargets | null, ignoreD
         ...value,
         'style': value['style'] == null ? undefined : (mapValues(value['style'], StyleTargetToJSON)),
         'behaviour': value['behaviour'] == null ? undefined : (mapValues(value['behaviour'], MeasuredTargetToJSON)),
-        'physical': value['physical'] == null ? undefined : (mapValues(value['physical'], MeasuredTargetToJSON)),
     };
 }
 

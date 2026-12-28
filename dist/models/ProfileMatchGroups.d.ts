@@ -29,12 +29,6 @@ export interface ProfileMatchGroups {
      * @memberof ProfileMatchGroups
      */
     behaviour?: MeasuredProfileGroupMatch;
-    /**
-     *
-     * @type {MeasuredProfileGroupMatch}
-     * @memberof ProfileMatchGroups
-     */
-    physical?: MeasuredProfileGroupMatch;
 }
 /**
  * Check if a given object implements the ProfileMatchGroups interface.

@@ -9,7 +9,6 @@ Name | Type
 ------------ | -------------
 `style` | [GroupComparison](GroupComparison.md)
 `behaviour` | [MeasuredGroupComparison](MeasuredGroupComparison.md)
-`physical` | [MeasuredGroupComparison](MeasuredGroupComparison.md)
 
 ## Example
 
@@ -20,7 +19,6 @@ import type { PlayerComparisonGroups } from 'gaffer'
 const example = {
   "style": null,
   "behaviour": null,
-  "physical": null,
 } satisfies PlayerComparisonGroups
 
 console.log(example)

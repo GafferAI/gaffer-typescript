@@ -38,7 +38,7 @@ if (wide) {
 
 Traits are added and removed over time, so check that a trait is there before you read it and
 handle keys you don't know. `client.style.listStyleTraits()` returns the current set, and
-`listBehaviourTraits()` and `listPhysicalTraits()` do the same for the other groups.
+`client.behaviour.listBehaviourTraits()` does the same for behaviour.
 
 You can also pass the key directly with `new Gaffer({ apiKey: "..." })`. Keep it out of source
 control; an environment variable or a secrets manager is the safer place for it.
@@ -58,8 +58,6 @@ The client calls `https://api.gaffer.team`. To use another host, pass `baseURL` 
 | `client.style.listStyleTraits()` | `GET /v1/style/traits` |
 | `client.behaviour.getPlayerBehaviour({ id, season, club_id })` | `GET /v1/players/{id}/behaviour` |
 | `client.behaviour.listBehaviourTraits()` | `GET /v1/behaviour/traits` |
-| `client.physical.getPlayerPhysical({ id, season, club_id })` | `GET /v1/players/{id}/physical` |
-| `client.physical.listPhysicalTraits()` | `GET /v1/physical/traits` |
 | `client.similarity.getSimilarPlayers({ id, include, opposite, exclude, limit, min_evidence })` | `GET /v1/players/{id}/similar` |
 | `client.similarity.comparePlayers({ id, other_id, include, exclude })` | `GET /v1/players/{id}/compare/{other_id}` |
 | `client.profiles.createProfile({ body })` | `POST /v1/profiles` |
@@ -75,7 +73,7 @@ The client calls `https://api.gaffer.team`. To use another host, pass `baseURL` 
 Each parameter and response field is described in [`docs/`](docs): start from
 [PlayersApi](docs/PlayersApi.md), [ClubsApi](docs/ClubsApi.md),
 [CompetitionsApi](docs/CompetitionsApi.md), [StyleApi](docs/StyleApi.md),
-[BehaviourApi](docs/BehaviourApi.md), [PhysicalApi](docs/PhysicalApi.md),
+[BehaviourApi](docs/BehaviourApi.md),
 [SimilarityApi](docs/SimilarityApi.md), [ProfilesApi](docs/ProfilesApi.md) and
 [HealthApi](docs/HealthApi.md). Use these pages for the parameters and fields, and make the calls through
 `client`, as in the table: the examples there do not give you the errors described below.
@@ -112,8 +110,8 @@ The plain string `"transfermarkt"` works too.
 
 ### Seasons and clubs
 
-By default the style, behaviour and physical traits cover the player's last finished season and the
-season in progress. Choose other seasons with `season`, or narrow them to one club with `club_id`:
+By default the style and behaviour traits cover the player's last finished season and the season in
+progress. Choose other seasons with `season`, or narrow them to one club with `club_id`:
 
 ```ts
 const seasons = await client.style.getPlayerStyle({ id: 101, season: new Set(["2023/24", "2024/25"]) });
@@ -123,16 +121,16 @@ const atClub = await client.style.getPlayerStyle({ id: 101, club_id: 11 });
 `client.clubs.searchClubs()` finds the id of a club, and `client.competitions.getCompetition()` lists
 the seasons of a competition.
 
-### Behaviour and physical
+### Behaviour
 
 These traits are measured in their own unit. `value` and `percentile` are `null` when we have not
 seen the player do it in the selected matches:
 
 ```ts
-const physical = await client.physical.getPlayerPhysical({ id: 101 });
-const topSpeed = physical.traits["top_speed"];
-if (topSpeed && topSpeed.value !== null) {
-  console.log(topSpeed.value, topSpeed.unit, topSpeed.percentile);
+const behaviour = await client.behaviour.getPlayerBehaviour({ id: 101 });
+const scanning = behaviour.traits["scanning_when_receiving"];
+if (scanning && scanning.value !== null) {
+  console.log(scanning.value, scanning.unit, scanning.percentile);
 }
 ```
 
@@ -144,7 +142,7 @@ by side. Both use every group in your license that has enough data, unless you c
 ```ts
 const similar = await client.similarity.getSimilarPlayers({
   id: 101,
-  include: new Set(["style", "physical.top_speed"]),
+  include: new Set(["style", "behaviour.scanning_when_receiving"]),
   opposite: new Set(["style.wide_attacker"]),
   limit: 5,
 });
@@ -162,15 +160,15 @@ added over time and also appear in `groups`, so ignore keys you don't know.
 ### Profiles
 
 Save the kind of player you look for as a profile, and search for the players nearest to it. A style
-target is a `value` from -1 to 1; behaviour and physical targets are a `percentile` from 0 to 1:
+target is a `value` from -1 to 1; behaviour targets are a `percentile` from 0 to 1:
 
 ```ts
 const profile = await client.profiles.createProfile({
   body: {
-    name: "Fast wide attacker",
+    name: "Aware winger",
     targets: {
       style: { wide_attacker: { value: 0.8 } },
-      physical: { top_speed: { percentile: 0.9 } },
+      behaviour: { scanning_when_receiving: { percentile: 0.9 } },
     },
   },
 });

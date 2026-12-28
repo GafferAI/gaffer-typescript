@@ -17,8 +17,7 @@
  */
 export const Group = {
     Style: 'style',
-    Behaviour: 'behaviour',
-    Physical: 'physical'
+    Behaviour: 'behaviour'
 };
 export function instanceOfGroup(value) {
     for (const key in Group) {

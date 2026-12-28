@@ -19,8 +19,7 @@
  */
 export const Group = {
     Style: 'style',
-    Behaviour: 'behaviour',
-    Physical: 'physical'
+    Behaviour: 'behaviour'
 } as const;
 export type Group = typeof Group[keyof typeof Group];
 

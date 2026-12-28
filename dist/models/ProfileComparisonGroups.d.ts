@@ -29,12 +29,6 @@ export interface ProfileComparisonGroups {
      * @memberof ProfileComparisonGroups
      */
     behaviour?: MeasuredProfileGroupComparison;
-    /**
-     *
-     * @type {MeasuredProfileGroupComparison}
-     * @memberof ProfileComparisonGroups
-     */
-    physical?: MeasuredProfileGroupComparison;
 }
 /**
  * Check if a given object implements the ProfileComparisonGroups interface.

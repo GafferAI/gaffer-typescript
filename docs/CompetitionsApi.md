@@ -137,7 +137,7 @@ example().catch(console.error);
 
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
-| **coverage** | `Group` | Only competitions your license covers for this group. Omit for all; unknown groups return 400. | [Optional] [Defaults to `undefined`] [Enum: style, behaviour, physical] |
+| **coverage** | `Group` | Only competitions your license covers for this group. Omit for all; unknown groups return 400. | [Optional] [Defaults to `undefined`] [Enum: style, behaviour] |
 | **limit** | `number` | Values outside 1–100 return 400. | [Optional] [Defaults to `20`] |
 | **offset** | `number` | An offset past the last result returns an empty page, not an error. Offsets count against the data live at request time, so a data update while you page can shift results by a few items; &#x60;data_updated_at&#x60; on /health shows when data last changed. | [Optional] [Defaults to `0`] |
 
