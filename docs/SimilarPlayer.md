@@ -8,8 +8,9 @@ Name | Type
 ------------ | -------------
 `id` | number
 `name` | string
-`evidence` | number
 `similarity` | number
+`missing` | Array&lt;string&gt;
+`groups` | [{ [key: string]: GroupSimilarity; }](GroupSimilarity.md)
 
 ## Example
 
@@ -20,8 +21,9 @@ import type { SimilarPlayer } from 'gaffer'
 const example = {
   "id": null,
   "name": null,
-  "evidence": null,
   "similarity": null,
+  "missing": null,
+  "groups": null,
 } satisfies SimilarPlayer
 
 console.log(example)

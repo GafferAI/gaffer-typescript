@@ -62,7 +62,7 @@ No authorization required
 |-------------|-------------|------------------|
 | **200** | The API is up. |  -  |
 | **405** | The endpoint does not support the request\&#39;s method. Problem type &#x60;https://api.gaffer.team/problems/method-not-allowed&#x60;. Sent before the API key is checked. |  * Allow - The methods the endpoint supports. <br>  |
-| **503** | The API is temporarily unable to serve requests. Problem type &#x60;https://api.gaffer.team/problems/unavailable&#x60;. |  -  |
+| **503** | This endpoint is temporarily unavailable. Problem type &#x60;https://api.gaffer.team/problems/unavailable&#x60;. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
